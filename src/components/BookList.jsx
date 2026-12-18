@@ -1,5 +1,5 @@
 
-function BookList({ books, onSelect, onLike, onAdd }) {
+function BookList({ books, onSelect, onLike }) {
 
   return (
     <div className="book-grid">
@@ -39,6 +39,9 @@ function BookList({ books, onSelect, onLike, onAdd }) {
             <span className="book-genre">
               {book.type}
             </span>
+            <span style={{ float: 'right', color: 'var(--sub-text-color)', fontSize: '12px' }}>
+              {book.createdAt ? new Date(book.createdAt).toLocaleDateString('ko-KR') : ''}
+            </span>
 
             {/* 좋아요 및 상세보기 */}
             <div className="book-card-bottom">
@@ -64,21 +67,6 @@ function BookList({ books, onSelect, onLike, onAdd }) {
         </div>
 
       ))}
-
-
-      {/* 도서 등록 카드 */}
-      <button
-        className="add-book-card"
-        onClick={onAdd}
-      >
-
-        <span className="add-icon">+</span>
-
-        <strong>Add New Book</strong>
-
-        <small>새로운 도서 등록하기</small>
-
-      </button>
 
     </div>
   )
